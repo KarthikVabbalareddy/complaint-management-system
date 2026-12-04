@@ -1,0 +1,177 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Speak Up — Complaint & Grievance Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#101A33;--blue:#2A3BD8;--gold:#FFB020;--mist:#F2F5FB;--mint:#12A37F;--rose:#D6455D;--line:#DDE3F0;--card:#fff;--mut:#5B6785;--bg:#F2F5FB}
+@media(prefers-color-scheme:dark){:root{--ink:#EEF1FA;--mist:#18213D;--card:#141C34;--line:#2A3558;--mut:#A3AEC9;--bg:#0C1226;--blue:#6B7BFF}}
+*{box-sizing:border-box;margin:0}body{font:17px/1.55 'Source Sans 3',sans-serif;color:var(--ink);background:var(--bg)}
+h1,h2,h3,.brand{font-family:'Bricolage Grotesque',sans-serif;letter-spacing:-.02em}
+button,input,select,textarea{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;position:sticky;top:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);z-index:5;border-bottom:1px solid var(--line)}
+.brand{font-weight:800;font-size:1.4rem;display:flex;gap:10px;align-items:center}.brand i{width:30px;height:30px;border-radius:10px 10px 10px 2px;background:var(--gold);display:inline-block}
+.btn{border:0;border-radius:12px;padding:11px 20px;font-weight:600;cursor:pointer;background:var(--blue);color:#fff;transition:transform .15s}.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}.btn.gold{background:var(--gold);color:#101A33}
+main{max-width:1180px;margin:auto;padding:0 5vw 80px}.hide{display:none!important}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;padding:70px 0}
+.hero h1{font-size:clamp(2.6rem,6vw,4.6rem);line-height:1.02;font-weight:800}.hero p{color:var(--mut);margin:22px 0 30px;max-width:46ch;font-size:1.15rem}
+.ticket{background:var(--card);border-radius:22px;padding:28px;box-shadow:0 30px 70px -30px rgba(42,59,216,.45);border:1px solid var(--line);transform:rotate(1.5deg);animation:drop .8s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes drop{from{opacity:0;transform:translateY(-40px) rotate(-4deg)}}@media(prefers-reduced-motion:reduce){.ticket{animation:none}}
+.ticket small{color:var(--mut)}.tl{margin:18px 0 0;padding-left:22px;border-left:3px solid var(--line)}.tl div{position:relative;padding:0 0 18px 14px}
+.tl div:before{content:"";position:absolute;left:-30px;top:5px;width:13px;height:13px;border-radius:50%;background:var(--mint);border:3px solid var(--card)}.tl .wait:before{background:var(--gold)}
+.reply{background:var(--mist);border-left:4px solid var(--blue);padding:12px 14px;border-radius:0 12px 12px 0;margin-top:8px}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.trust div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}.trust h3{margin-bottom:6px}
+.trust p,.mut{color:var(--mut)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px}
+.dash{display:grid;grid-template-columns:380px 1fr;gap:24px;padding-top:34px;align-items:start}
+label{display:block;font-weight:600;margin:14px 0 5px;font-size:.95rem}
+input,select,textarea{width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg)}textarea{min-height:120px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:14px;cursor:pointer}
+.item:hover{border-color:var(--blue)}.top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.pill{font-size:.82rem;font-weight:600;padding:4px 12px;border-radius:99px;background:var(--mist)}
+.s-Submitted{background:#FFF1CC;color:#7A5300}.s-In\ Review{background:#DDE3FF;color:#1B2A9E}.s-Resolved{background:#D2F4E9;color:#0A6B52}.s-Rejected{background:#FBDDE3;color:#9A2036}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:34px 0 22px}.stats div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.stats b{font:800 2.2rem 'Bricolage Grotesque'}.bar{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.veil{position:fixed;inset:0;background:rgba(10,15,35,.6);display:grid;place-items:center;z-index:9;padding:20px}.box{background:var(--card);border-radius:24px;padding:30px;width:min(560px,100%);max-height:90vh;overflow:auto}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:13px 22px;border-radius:14px;z-index:20}
+@media(max-width:860px){.hero,.dash,.trust{grid-template-columns:1fr}.ticket{transform:none}}
+.charts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:22px}.charts h3{margin-bottom:6px}
+.donut{width:150px;height:150px;border-radius:50%;margin:14px auto;display:grid;place-items:center;position:relative}.donut:after{content:"";position:absolute;inset:26px;background:var(--card);border-radius:50%}.donut span{position:relative;z-index:1;font:800 1.8rem 'Bricolage Grotesque'}
+.leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.85rem;justify-content:center}.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+.hb{display:grid;grid-template-columns:105px 1fr 24px;gap:8px;align-items:center;margin-top:9px;font-size:.9rem}.hb div{background:var(--mist);border-radius:6px;height:12px}.hb i{display:block;height:100%;background:var(--blue);border-radius:6px}
+.cols{display:flex;gap:4px;height:120px;margin-top:14px}.cols div{flex:1;display:flex;align-items:flex-end;background:var(--mist);border-radius:5px}.cols i{width:100%;background:var(--gold);border-radius:5px;min-height:2px}
+@media(max-width:860px){.charts{grid-template-columns:1fr}}
+.art{position:relative;padding-bottom:46px}.art>svg{width:100%;display:block;filter:drop-shadow(0 30px 40px rgba(42,59,216,.3))}
+.art .ticket{position:absolute;left:-7%;bottom:0;width:74%;padding:20px 24px;transform:rotate(-2deg)}.art .ticket h3{font-size:1.05rem}.art .tl{margin-top:10px}.art .tl div{padding-bottom:10px}
+.ic{width:48px;height:48px;display:block;margin-bottom:14px}.center{text-align:center}.panel.center{padding:36px}h2.center{margin:76px 0 8px;font-size:2rem}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.steps>div{text-align:center;padding:14px 22px}.steps svg{width:116px;height:116px;margin-bottom:6px}
+.banner{height:92px;border-radius:16px;margin-bottom:20px;background:linear-gradient(135deg,#2A3BD8,#7B5CE6);display:flex;align-items:center;justify-content:center;gap:14px;color:#fff;font:700 1.05rem 'Bricolage Grotesque',sans-serif;padding:0 18px}
+@media(max-width:860px){.art .ticket{position:relative;left:0;width:100%;margin-top:-50px}.steps{grid-template-columns:1fr}}
+.av{width:var(--s);height:var(--s);border-radius:50%;background:var(--blue) center/cover;color:#fff;display:inline-grid;place-items:center;font:700 calc(var(--s)*.42) 'Bricolage Grotesque',sans-serif;flex:none;vertical-align:middle}
+.me{display:inline-flex;align-items:center;gap:10px;margin-right:12px;color:var(--ink);text-decoration:none;font-weight:600}
+.box{position:relative;padding-top:56px}.x{position:absolute;top:12px;right:14px;width:38px;height:38px;border-radius:50%;border:0;background:var(--mist);color:var(--ink);font-size:1.7rem;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 3px}.x:hover{background:var(--line)}
+</style></head><body>
+<nav><div class="brand"><i></i>Speak Up</div><div id="navr"></div></nav>
+<main>
+<section id="home"><div class="hero"><div><h1>Raise it. Track it. Get a real answer.</h1>
+<p>File a complaint in two minutes. Only the administrators can read it, and every reply from them appears right next to your ticket.</p>
+<button class="btn gold" onclick="authBox('register')">File a complaint</button> <button class="btn ghost" onclick="authBox('login')">I already have an account</button></div>
+<div class="art"><svg viewBox="0 0 480 420" role="img" aria-label="City skyline with a megaphone and a protective shield">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2A3BD8"/><stop offset="1" stop-color="#7B5CE6"/></linearGradient>
+<pattern id="win" width="20" height="28" patternUnits="userSpaceOnUse"><rect x="5" y="6" width="9" height="12" rx="2" fill="#FFB020" opacity=".75"/></pattern>
+<g id="bl"><rect x="20" y="230" width="60" height="190"/><rect x="90" y="190" width="50" height="230"/><rect x="150" y="256" width="70" height="164"/><rect x="230" y="170" width="56" height="250"/><rect x="296" y="236" width="64" height="184"/><rect x="370" y="204" width="54" height="216"/><rect x="432" y="268" width="30" height="152"/></g>
+<clipPath id="bc"><use href="#bl"/></clipPath></defs>
+<rect width="480" height="420" rx="44" fill="url(#sky)"/><circle cx="388" cy="84" r="40" fill="#FFB020"/>
+<g fill="#fff" opacity=".85"><ellipse cx="120" cy="64" rx="46" ry="13"/><ellipse cx="150" cy="52" rx="30" ry="13"/><ellipse cx="330" cy="140" rx="40" ry="10"/></g>
+<use href="#bl" fill="#1B2590"/><rect x="0" y="170" width="480" height="250" fill="url(#win)" clip-path="url(#bc)"/>
+<g transform="translate(78 124) rotate(-14)"><path d="M0 -18L74 -54V54L0 18Z" fill="#FFB020"/><rect x="-28" y="-22" width="32" height="44" rx="9" fill="#fff"/><path d="M-12 22l8 36h18l-6-36z" fill="#fff"/></g>
+<g fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"><path d="M176 96q18 28 0 58"/><path d="M198 80q32 46 0 92" opacity=".7"/></g>
+<g transform="translate(392 300)"><path d="M0-52L46-35V6C46 36 23 54 0 64-23 54-46 36-46 6V-35Z" fill="#12A37F" stroke="#fff" stroke-width="6"/><path d="M-19 4l13 13 25-30" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+<div class="ticket"><small>Ticket GRV-4F2A91</small><h3>Street light out on Gandhi Road</h3>
+<div class="tl"><div><b>Submitted</b><br><small>Mon, 9:12 am</small></div><div><b>In review</b><br><small>Mon, 2:40 pm</small></div>
+<div class="wait"><b>Admin response</b><div class="reply">Crew assigned. Repair is scheduled for Thursday.</div></div></div></div></div></div>
+<div class="trust"><div><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#E3E7FF"/><rect x="14" y="22" width="20" height="15" rx="4" fill="#2A3BD8"/><path d="M18 22v-4a6 6 0 0 1 12 0v4" fill="none" stroke="#2A3BD8" stroke-width="3"/></svg><h3>Private by design</h3><p>Titles, descriptions and locations are encrypted in the database.</p></div>
+<div><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#D2F4E9"/><path d="M24 10l12 4v9c0 8-5 13-12 16-7-3-12-8-12-16v-9z" fill="#12A37F"/><path d="M18 24l4 4 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Admin-only access</h3><p>No other user can ever see your complaint or your details.</p></div>
+<div><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#FFF1CC"/><path d="M12 14h24a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H24l-8 6v-6h-4a3 3 0 0 1-3-3V17a3 3 0 0 1 3-3z" fill="#FFB020"/><path d="M17 22h14M17 28h8" stroke="#101A33" stroke-width="3" stroke-linecap="round"/></svg><h3>Answers you can see</h3><p>Status and the admin's written reply update live on your dashboard.</p></div></div>
+<h2 class="center">How it works</h2><div class="steps"><div><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#E3E7FF"/><rect x="32" y="24" width="46" height="60" rx="7" fill="#fff" stroke="#2A3BD8" stroke-width="3"/><path d="M42 42h26M42 54h26M42 66h14" stroke="#2A3BD8" stroke-width="4" stroke-linecap="round"/><path d="M68 92l3-13 24-24 10 10-24 24z" fill="#FFB020"/></svg><h3>1. File it</h3><p class="mut">Describe the problem, add a location and photos if you have them.</p></div><div><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#FFF1CC"/><circle cx="54" cy="52" r="24" fill="#fff" stroke="#2A3BD8" stroke-width="7"/><path d="M72 70l22 22" stroke="#2A3BD8" stroke-width="10" stroke-linecap="round"/><path d="M43 52l8 8 13-16" fill="none" stroke="#12A37F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>2. We review it</h3><p class="mut">An administrator reads your complaint and updates its status.</p></div><div><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#D2F4E9"/><rect x="22" y="40" width="72" height="48" rx="8" fill="#fff" stroke="#12A37F" stroke-width="3"/><path d="M25 45l33 26 33-26" fill="none" stroke="#12A37F" stroke-width="3" stroke-linejoin="round"/><circle cx="94" cy="38" r="15" fill="#12A37F" stroke="#fff" stroke-width="4"/><path d="M87 38l5 5 9-10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>3. Read the reply</h3><p class="mut">The response appears on your ticket and we notify you.</p></div></div></section>
+<section id="user" class="hide"><div class="dash"><form class="panel" onsubmit="submitC(event)"><h2>New complaint</h2>
+<label>Title</label><input name="title" required maxlength="120" placeholder="What is the problem?">
+<div class="row"><div><label>Category</label><select name="category"><option>Public services<option>Infrastructure<option>Safety<option>Harassment<option>Billing<option>Workplace<option>Other</select></div>
+<div><label>Priority</label><select name="priority"><option>Low<option selected>Medium<option>High</select></div></div>
+<label>Location</label><input name="location" placeholder="Address or landmark (admin-only)">
+<label>Details</label><textarea name="description" required minlength="20" placeholder="What happened, when, and what outcome do you want?"></textarea>
+<label>Attachments (optional: photos or PDF, up to 3 files, 5 MB each)</label><input type="file" name="files" multiple accept="image/png,image/jpeg,image/webp,application/pdf">
+<button class="btn" style="margin-top:18px;width:100%">Send to admin</button></form>
+<div><h2 style="margin-bottom:16px">Your complaints</h2><div id="mine"></div></div></div></section>
+<section id="admin" class="hide"><div class="stats" id="stats"></div><div id="charts"></div><div class="bar" id="filters"></div><div id="all"></div></section>
+</main><div id="modal"></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S=JSON.parse(sessionStorage.getItem('s')||'null'),LIST=[],FILTER='All';
+async function api(p,m='GET',b){const fd=b instanceof FormData;const r=await fetch('/api'+p,{method:m,headers:{...(fd?{}:{'Content-Type':'application/json'}),Authorization:'Bearer '+(S?.token||'')},body:b?(fd?b:JSON.stringify(b)):undefined});
+ const d=await r.json();if(!r.ok){if(r.status==401&&S)logout();throw new Error(d.error||'Something went wrong')}return d}
+const toast=t=>{const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),3200)};
+const closeModal=()=>$('#modal').innerHTML='';
+document.addEventListener('keydown',e=>{if(e.key=='Escape')closeModal()});
+const modal=h=>{$('#modal').innerHTML=`<div class="veil" onclick="if(event.target==this)closeModal()"><div class="box" role="dialog" aria-modal="true"><button type="button" class="x" aria-label="Close" title="Close (Esc)" onclick="closeModal()">&times;</button>${h}</div></div>`};
+const BANNER=`<div class="banner"><svg width="40" height="46" viewBox="-24 -30 48 62" aria-hidden="true"><path d="M0-26L22-17V3C22 18 11 27 0 32-11 27-22 18-22 3V-17Z" fill="#12A37F" stroke="#fff" stroke-width="3"/><path d="M-9 2l6 6 12-14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>Only admins can read your complaint</div>`;
+function authBox(mode){const reg=mode=='register';modal(`${BANNER}<h2>${reg?'Create your account':'Welcome back'}</h2><form onsubmit="doAuth(event,'${mode}')">
+${reg?'<label>Full name</label><input name="name" required><label>Mobile for SMS updates (optional)</label><input name="phone" placeholder="+91XXXXXXXXXX">':''}<label>Email</label><input name="email" type="email" required>
+<label>Password${reg?' (8+ characters)':''}</label><input name="password" type="password" required minlength="${reg?8:1}">
+<button class="btn" style="width:100%;margin-top:20px">${reg?'Create account':'Sign in'}</button>${reg?'':'<p style="margin-top:12px"><a href="#" onclick="forgotBox();return false">Forgot password?</a></p>'}</form>
+<p class="mut" style="margin-top:14px">${reg?'Have an account?':'New here?'} <a href="#" onclick="authBox('${reg?'login':'register'}');return false">${reg?'Sign in':'Create an account'}</a></p>`)}
+async function doAuth(e,mode){e.preventDefault();try{S=await api('/auth/'+mode,'POST',Object.fromEntries(new FormData(e.target)));sessionStorage.setItem('s',JSON.stringify(S));closeModal();render()}catch(x){toast(x.message)}}
+function logout(){S=null;sessionStorage.removeItem('s');render()}
+async function submitC(e){e.preventDefault();try{const r=await api('/complaints','POST',new FormData(e.target));e.target.reset();toast('Sent. Your ticket is '+r.ticket);loadMine()}catch(x){toast(x.message)}}
+const card=(c,adm)=>`<div class="item" onclick="detail('${c.ticket}')"><div class="top"><b>${adm?av(c.uid,c.complainant,30)+' ':''}${esc(c.title)}</b><span class="pill s-${c.status}">${c.status}</span></div>
+<div class="mut">${c.ticket} · ${esc(c.category)} · ${c.priority} priority${adm?' · '+esc(c.complainant):''} · ${c.created.slice(0,10)}</div>
+${c.response?`<div class="reply">${av(c.responder_id,c.responded_by,26)} <b>${esc(c.responded_by)}:</b> ${esc(c.response)}</div>`:''}</div>`;
+async function loadMine(){LIST=await api('/complaints/mine');$('#mine').innerHTML=LIST.map(c=>card(c)).join('')||'<div class="panel center mut"><svg viewBox="0 0 160 110" width="150" aria-hidden="true"><ellipse cx="80" cy="99" rx="56" ry="7" fill="#000" opacity=".08"/><path d="M26 58l16-36h76l16 36v28a8 8 0 0 1-8 8H34a8 8 0 0 1-8-8z" fill="#E3E7FF" stroke="#2A3BD8" stroke-width="4" stroke-linejoin="round"/><path d="M26 58h38a16 16 0 0 0 32 0h38" fill="none" stroke="#2A3BD8" stroke-width="4"/><circle cx="126" cy="20" r="10" fill="#FFB020"/></svg><p>No complaints yet. Use the form to file your first one.</p></div>'}
+async function loadAdmin(){LIST=await api('/admin/complaints');const n=s=>LIST.filter(c=>c.status==s).length;
+ $('#stats').innerHTML=[['Total',LIST.length],['Submitted',n('Submitted')],['In Review',n('In Review')],['Resolved',n('Resolved')]].map(([a,b])=>`<div><b>${b}</b><br><span class="mut">${a}</span></div>`).join('');
+ charts();$('#filters').innerHTML=['All','Submitted','In Review','Resolved','Rejected'].map(f=>`<button class="btn ${f==FILTER?'':'ghost'}" onclick="FILTER='${f}';loadAdmin()">${f}</button>`).join('')+`<button class="btn gold" style="margin-left:auto" onclick="teamBox()">Manage admins</button>`;
+ $('#all').innerHTML=LIST.filter(c=>FILTER=='All'||c.status==FILTER).map(c=>card(c,1)).join('')||'<div class="panel mut">Nothing in this view.</div>'}
+function detail(t){const c=LIST.find(x=>x.ticket==t),adm=S.role=='admin';
+ modal(`<div class="top"><h2>${esc(c.title)}</h2><span class="pill s-${c.status}">${c.status}</span></div><p class="mut">${c.ticket} · ${esc(c.category)} · ${c.priority} priority</p>
+ <p style="margin:16px 0;white-space:pre-wrap">${esc(c.description)}</p><p><b>Location:</b> ${esc(c.location)||'Not given'}</p>
+ ${c.files?.length?`<p><b>Attachments:</b> ${c.files.map(f=>`<a href="#" onclick="openFile(${f.id});return false">${esc(f.name)}</a>`).join(', ')}</p>`:''}
+ ${adm?`<p>${av(c.uid,c.complainant,30)} <b>Complainant:</b> ${esc(c.complainant)} (${esc(c.email)})</p>`:''}
+ ${adm?`<form onsubmit="respond(event,'${t}')"><label>Status</label><select name="status">${['Submitted','In Review','Resolved','Rejected'].map(s=>`<option ${s==c.status?'selected':''}>${s}</option>`)}</select>
+ <label>Your response (shown to the complainant)</label><textarea name="response">${esc(c.response||'')}</textarea><button class="btn" style="margin-top:16px">Send response</button></form>`
+ :c.response?`<div class="reply">${av(c.responder_id,c.responded_by,34)} <b>Admin response</b><br>${esc(c.response)}<br><small class="mut">${esc(c.responded_by)} · ${c.responded_at}</small></div>`:'<p class="mut">Waiting for an admin response.</p>'}`)}
+async function respond(e,t){e.preventDefault();try{await api('/admin/complaints/'+t,'PATCH',Object.fromEntries(new FormData(e.target)));closeModal();toast('Response sent');loadAdmin()}catch(x){toast(x.message)}}
+async function teamBox(){try{const A=await api('/admin/admins');modal(`<h2>Admin team</h2>
+ ${A.map(a=>`<div class="top" style="padding:10px 0;border-bottom:1px solid var(--line)"><span>${av(a.id,a.name,34)} <b>${esc(a.name)}</b><br><small class="mut">${esc(a.email)}</small></span>
+ ${a.name==S.name?'<span class="pill">You</span>':`<button class="btn ghost" onclick="rmAdmin(${a.id})">Remove</button>`}</div>`).join('')}
+ <h3 style="margin-top:22px">Add an admin</h3><form onsubmit="addAdmin(event)"><label>Full name</label><input name="name" required>
+ <label>Email</label><input name="email" type="email" required><label>Temporary password (8+ characters)</label><input name="password" type="password" minlength="8" required>
+ <button class="btn" style="margin-top:16px;width:100%">Create admin account</button></form>`)}catch(x){toast(x.message)}}
+async function addAdmin(e){e.preventDefault();try{await api('/admin/admins','POST',Object.fromEntries(new FormData(e.target)));toast('Admin added');teamBox()}catch(x){toast(x.message)}}
+async function rmAdmin(id){if(!confirm('Remove this admin? They lose access immediately.'))return;try{await api('/admin/admins/'+id,'DELETE');toast('Admin removed');teamBox()}catch(x){toast(x.message)}}
+async function openFile(id){try{const r=await fetch('/api/files/'+id,{headers:{Authorization:'Bearer '+S.token}});if(!r.ok)throw new Error('Could not open the file');window.open(URL.createObjectURL(await r.blob()))}catch(x){toast(x.message)}}
+function forgotBox(){modal(`<h2>Reset your password</h2><p class="mut">Enter your email and we will send a reset link.</p><form onsubmit="doForgot(event)"><label>Email</label><input name="email" type="email" required><button class="btn" style="width:100%;margin-top:18px">Send reset link</button></form>`)}
+async function doForgot(e){e.preventDefault();try{await api('/auth/forgot','POST',Object.fromEntries(new FormData(e.target)));closeModal();toast('If that email is registered, a reset link is on its way.')}catch(x){toast(x.message)}}
+function resetBox(){modal(`<h2>Choose a new password</h2><form onsubmit="doReset(event)"><label>New password (8+ characters)</label><input name="password" type="password" minlength="8" required><button class="btn" style="width:100%;margin-top:18px">Save password</button></form>`)}
+async function doReset(e){e.preventDefault();try{await api('/auth/reset','POST',{token:location.hash.slice(7),password:e.target.password.value});history.replaceState(null,'',location.pathname);closeModal();toast('Password updated. Sign in with it now.');authBox('login')}catch(x){toast(x.message)}}
+function charts(){const stc={Submitted:'#FFB020','In Review':'#2A3BD8',Resolved:'#12A37F',Rejected:'#D6455D'},T=LIST.length||1;let acc=0;
+ const seg=Object.entries(stc).map(([k,c])=>{const p=LIST.filter(x=>x.status==k).length/T*100,t=`${c} ${acc}% ${acc+p}%`;acc+=p;return t}).join(',');
+ const cats={};LIST.forEach(c=>cats[c.category]=(cats[c.category]||0)+1);const mx=Math.max(1,...Object.values(cats));
+ const days=[...Array(14)].map((_,i)=>{const d=new Date(Date.now()-(13-i)*864e5).toISOString().slice(0,10);return[d,LIST.filter(c=>c.created.slice(0,10)==d).length]}),dm=Math.max(1,...days.map(d=>d[1]));
+ const ms=t=>new Date(t.replace(' ','T')+'Z'),hrs=LIST.filter(c=>c.responded_at).map(c=>(ms(c.responded_at)-ms(c.created))/36e5),avg=hrs.length?hrs.reduce((a,b)=>a+b)/hrs.length:0;
+ $('#charts').innerHTML=`<div class="charts"><div class="panel"><h3>By status</h3><div class="donut" style="background:conic-gradient(${LIST.length?seg:'var(--line) 0 100%'})"><span>${LIST.length}</span></div>
+ <div class="mut leg">${Object.entries(stc).map(([k,c])=>`<span><i style="background:${c}"></i>${k}</span>`).join('')}</div></div>
+ <div class="panel"><h3>By category</h3>${Object.entries(cats).map(([k,v])=>`<div class="hb"><span>${esc(k)}</span><div><i style="width:${v/mx*100}%"></i></div><b>${v}</b></div>`).join('')||'<p class="mut">No data yet.</p>'}</div>
+ <div class="panel"><h3>Last 14 days</h3><div class="cols">${days.map(([d,n])=>`<div title="${d}: ${n}"><i style="height:${n/dm*100}%"></i></div>`).join('')}</div>
+ <p class="mut" style="margin-top:10px">Average response time: <b>${hrs.length?avg.toFixed(1)+' hours':'no responses yet'}</b></p></div></div>`}
+const AV=new Map();
+const av=(id,name,sz)=>`<span class="av" data-av="${id||0}" data-i="${esc(((name||'?').trim()[0]||'?').toUpperCase())}" style="--s:${sz}px">${esc(((name||'?').trim()[0]||'?').toUpperCase())}</span>`;
+function loadAv(id){if(!AV.has(id))AV.set(id,fetch('/api/avatar/'+id,{headers:{Authorization:'Bearer '+S.token}}).then(r=>r.status==200?r.blob():null).then(b=>b?URL.createObjectURL(b):null).catch(()=>null));return AV.get(id)}
+async function hydrate(){if(!S)return;for(const e of [...document.querySelectorAll('[data-av]:not([data-done])')]){e.dataset.done=1;const id=+e.dataset.av;if(!id)continue;const u=await loadAv(id);if(u){e.style.backgroundImage=`url(${u})`;e.textContent=''}}}
+new MutationObserver(()=>requestAnimationFrame(hydrate)).observe(document.body,{childList:true,subtree:true});
+function refreshAv(){AV.clear();document.querySelectorAll('[data-av]').forEach(e=>{e.style.backgroundImage='';e.textContent=e.dataset.i;delete e.dataset.done});hydrate()}
+async function profileBox(){let m;try{m=await api('/me')}catch(x){return toast(x.message)}
+modal(`<h2>Your profile</h2><div class="top" style="justify-content:flex-start;gap:18px;margin:16px 0">${av(S.id,S.name,96)}<div><b>${esc(m.name)}</b><br><span class="mut">${m.role=='admin'?'Administrator':'Complainant'} · joined ${esc(m.created.slice(0,10))}</span></div></div>
+<form onsubmit="saveAv(event)"><label>Profile photo (PNG, JPG or WebP, up to 2 MB)</label><input type="file" name="avatar" accept="image/png,image/jpeg,image/webp" required>
+<div class="row" style="margin-top:14px"><button class="btn">Save photo</button><button type="button" class="btn ghost" onclick="rmAv()">Remove photo</button></div></form>
+<h3 style="margin-top:28px">Personal information</h3><form onsubmit="saveMe(event)">
+<label>Full name</label><input name="name" required maxlength="80" value="${esc(m.name)}">
+<label>Email (you sign in with this)</label><input name="email" type="email" required value="${esc(m.email)}">
+<label>Mobile number (for SMS updates)</label><input name="phone" placeholder="+91XXXXXXXXXX" value="${esc(m.phone)}">
+<label>Address or city</label><input name="address" maxlength="200" value="${esc(m.address)}">
+<label>${m.role=='admin'?'Designation or department':'About you'}</label><textarea name="about" maxlength="500" style="min-height:80px">${esc(m.about)}</textarea>
+<label>Current password (only needed if you change your email)</label><input name="current_password" type="password" autocomplete="current-password">
+<button class="btn" style="margin-top:16px;width:100%">Save changes</button></form>
+<h3 style="margin-top:28px">Change password</h3><form onsubmit="savePw(event)">
+<label>Current password</label><input name="current" type="password" required autocomplete="current-password">
+<label>New password (8+ characters)</label><input name="password" type="password" minlength="8" required autocomplete="new-password">
+<button class="btn ghost" style="margin-top:16px;width:100%">Update password</button></form>
+<p class="mut" style="margin-top:14px">${S.role=='admin'?'Complainants see your name and photo next to your replies. Everything else stays private.':'Only you and the administrators can see your details.'}</p>`)}
+async function saveMe(e){e.preventDefault();try{const r=await api('/me','PUT',Object.fromEntries(new FormData(e.target)));S.token=r.token;S.name=r.name;sessionStorage.setItem('s',JSON.stringify(S));toast('Profile saved');closeModal();render()}catch(x){toast(x.message)}}
+async function savePw(e){e.preventDefault();try{await api('/me/password','POST',Object.fromEntries(new FormData(e.target)));e.target.reset();toast('Password updated')}catch(x){toast(x.message)}}
+async function saveAv(e){e.preventDefault();try{await api('/me/avatar','POST',new FormData(e.target));toast('Photo updated');refreshAv();profileBox()}catch(x){toast(x.message)}}
+async function rmAv(){try{await api('/me/avatar','DELETE');toast('Photo removed');refreshAv();profileBox()}catch(x){toast(x.message)}}
+function render(){if(S&&!S.id)try{S.id=JSON.parse(atob(S.token.split('.')[1])).id}catch{}['home','user','admin'].forEach(v=>$('#'+v).classList.add('hide'));
+ $('#navr').innerHTML=S?`<a href="#" class="me" onclick="profileBox();return false" title="Edit your profile photo">${av(S.id,S.name,36)}<span>${esc(S.name)}</span></a><button class="btn ghost" onclick="logout()">Sign out</button>`:`<button class="btn ghost" onclick="authBox('login')">Sign in</button>`;
+ const v=!S?'home':S.role=='admin'?'admin':'user';$('#'+v).classList.remove('hide');if(v=='user')loadMine();if(v=='admin')loadAdmin()}
+render();if(location.hash.startsWith('#reset='))resetBox();
+</script></body></html>
